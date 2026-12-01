@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #172A40;
+  background: #EAF3FA;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a {
+  color: #245F8D;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+p {
+  color: #526879;
+}
+
+/* Contenitore centrato con larghezza massima */
+.contenitore {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+header {
+  background: #172A40;
+  padding: 16px 0;
+}
+
+header .contenitore {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+header a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.logo {
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a.attivo {
+  border-bottom: 2px solid #FFFFFF;
+}
+
+/* Footer */
+footer {
+  background: #C4D9F0;
+  padding: 32px 0;
+}
+
+footer p {
+  color: #172A40;
+}
+
+/* Contenuto */
+main .contenitore {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.titolo-pagina {
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #C4D9F0;
+}
+
+.etichetta {
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #526879;
+}
+
+/* Immagini grandi */
+.hero {
+  max-height: 50vh;
+  object-fit: cover;
+  margin-bottom: 24px;
+}
+
+/* Pagine delle singole isole: foto in alto ancora più bassa */
+main > .hero {
+  max-height: 40vh;
+  object-fit: cover;
+}
+
+/* Mobile: l'immagine principale di home e archivio esce dai margini laterali */
+.contenitore > .hero {
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
+}
+
+/* Colonne: una sotto l'altra su mobile, affiancate su desktop */
+.riga {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.riga > * {
+  flex: 1;
+}
+
+/* Home */
+.invito hr {
+  width: 48px;
+  border: none;
+  border-top: 2px solid #245F8D;
+  margin-bottom: 8px;
+}
+
+.invito a {
+  display: block;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+/* Archivio e griglia isole */
+.griglia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.griglia a {
+  width: 100%;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #C4D9F0;
+  text-decoration: none;
+}
+
+.griglia img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+/* Pagina isola, Come arrivarci, Il progetto */
+.scheda {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 0;
+  border-top: 1px solid #C4D9F0;
+}
+
+.scheda > :first-child {
+  flex: 1;
+}
+
+.scheda > :last-child {
+  flex: 2;
+}
+
+.scheda span {
+  font-size: 10px;
+  color: #526879;
+  margin-right: 12px;
+}
+
+.scheda p + p {
+  margin-top: 16px;
+}
+
+.briciole {
+  font-size: 10px;
+  color: #245F8D;
+}
+
+.mappa {
+  height: 160px;
+  background: #DCE8F3;
+}
+
+/* Come arrivarci */
+.compagnie {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 8px 0 32px;
+}
+
+.compagnie a {
+  width: 50%;
+  padding: 12px 0;
+  border-top: 1px solid #C4D9F0;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 44px;
+  }
+
+  .contenitore > .hero {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  header .contenitore {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .riga {
+    flex-direction: row;
+    gap: 48px;
+  }
+
+  .griglia a {
+    width: calc((100% - 48px) / 3);
+  }
+
+  .scheda {
+    flex-direction: row;
+    gap: 48px;
+  }
+
+  .compagnie a {
+    width: 25%;
+  }
+}
